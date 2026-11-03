@@ -83,15 +83,5 @@ Contains flight route information including origin, destination, aircraft, and t
 
 ## Technologies Used
 - MySQL
-- SQL
 - ER Diagram
 
----
-
-## Author
-Prepared as part of SQL learning and database analytics practice.
-
----
-
-## Note
-This project is based on an academic dataset provided for learning purposes and demonstrates practical SQL concepts used in airline data analysis.
