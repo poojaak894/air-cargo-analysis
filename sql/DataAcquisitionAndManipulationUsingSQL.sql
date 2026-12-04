@@ -53,11 +53,11 @@ SELECT * FROM routes;
 SELECT * FROM customer;
 SELECT * FROM ticket_details;
 
-/* Write a query to display all the passengers who have traveled on routes 01 to 25 from the passengers_on_flights table. */
+/* All the passengers who have traveled on routes 01 to 25 from the passengers_on_flights table. */
 SELECT * FROM passengers_on_flights
 WHERE route_id BETWEEN 1 AND 25;
 
-/* Write a query to identify the number of passengers and total revenue in business class from the ticket_details table. */
+/* The number of passengers and total revenue in business class from the ticket_details table. */
 SELECT class_id, 
 	   COUNT(customer_id) AS num_of_passangers, 
 	   SUM(Price_per_ticket * no_of_tickets) AS Total_revenue
@@ -65,31 +65,31 @@ FROM ticket_details
 WHERE class_id = 'Business'
 GROUP BY class_id; 
 
-/* Write a query to display the full name of the customer by extracting the first name and last name from the customer table. */
+/* Full name of the customer by extracting the first name and last name from the customer table. */
 SELECT CONCAT(first_name, ' ', last_name) AS NAME
 FROM customer;
 
-/* Write a query to extract the customers who have registered and booked a ticket from the customer and ticket_details tables. */
+/* The customers who have registered and booked a ticket from the customer and ticket_details tables. */
 SELECT t.customer_id,c.first_name, c.last_name, t.aircraft_id
 FROM customer c
 JOIN ticket_details t
 ON c.customer_id = t.customer_id;
 
-/* Write a query to identify the customer’s first name and last name based on their customer ID and brand (Emirates) from the ticket_details table.*/
+/* The customer’s first name and last name based on their customer ID and brand (Emirates) from the ticket_details table.*/
 SELECT c.customer_id, c.first_name, c.last_name, t.brand
 FROM customer c
 JOIN ticket_details t
 ON c.customer_id = t.customer_id
 WHERE t.brand = 'Emirates';
 
-/* Write a query to identify the customers who have traveled by Economy Plus class using the sub-query on the passengers_on_flights table. */
+/* The customers who have traveled by Economy Plus class using the sub-query on the passengers_on_flights table. */
 SELECT first_name, last_name
 FROM customer
 WHERE customer_id IN (SELECT customer_id
                      FROM passengers_on_flights
                      WHERE class_id = 'Economy Plus');
 
-/* Write a query to determine whether the revenue has crossed 10000 using the IF clause on the ticket_details table.*/
+/* Determine whether the revenue has crossed 10000 using the IF clause on the ticket_details table.*/
 SELECT IF(
 		  SUM(Price_per_ticket),
 		  'Revenue has crossed 10000', 
@@ -97,12 +97,12 @@ SELECT IF(
           ) AS Revenue_status
 FROM ticket_details;
 
-/* Write a query to find the maximum ticket price for each class using window functions on the ticket_details table. */
+/* The maximum ticket price for each class using window functions on the ticket_details table. */
 SELECT DISTINCT class_id, 
 MAX(Price_per_ticket) OVER(PARTITION BY class_id) Max_price
 FROM ticket_details;
 
-/* Write a query to extract the passengers whose route ID is 4 by improving the speed and performance of the passengers_on_flights table using the 
+/* Extract the passengers whose route ID is 4 by improving the speed and performance of the passengers_on_flights table using the 
 index.*/
 CREATE INDEX rount_index
 ON passengers_on_flights(route_id);
@@ -117,12 +117,12 @@ SELECT *
 FROM passengers_on_flights
 WHERE route_id = 4;
 
-/* Write a query to calculate the total price of all tickets booked by a customer across different aircraft IDs using the rollup function.*/ 
+/* Calculate the total price of all tickets booked by a customer across different aircraft IDs using the rollup function.*/ 
 SELECT aircraft_id, SUM(Price_per_ticket) AS Total_price
 FROM ticket_details
 GROUP BY aircraft_id WITH ROLLUP;
 
-/* Write a query to create a view with only business class customers and the airline brand. */
+/* Create a view with only business class customers and the airline brand. */
 CREATE VIEW businessclass_view AS
 SELECT c.customer_id, c.first_name, c.last_name, t.brand
 FROM customer c
@@ -132,7 +132,7 @@ WHERE t.class_id = 'Business';
 
 SELECT * FROM businessclass_view;
 
-/* Write a query to create a stored procedure that extracts all the details from the routes table where the traveled distance is more than 2000 
+/* Create a stored procedure that extracts all the details from the routes table where the traveled distance is more than 2000 
 miles. */
 DELIMITER //
 CREATE PROCEDURE route_distance()
